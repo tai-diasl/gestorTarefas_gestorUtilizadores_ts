@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="./dist/main.js"></script>
+  <title>Gestor Integrado 2.0</title>
+</head>
+<body>
+  <div class="dashboard">
+    <!-- Container do Gestor de Utilizadores -->
+    <div class="container">
+    <h1>Gestor de Utilizadores</h1>
+    <div class="contadores flex">
+      <p id="contadorUtilizadores"></p> &nbsp;|&nbsp;
+      <p id="exibirPercentual"></p>
+    </div>
+    <div class="contadores flex">
+      <p id="contadorAtivos"></p> &nbsp;|&nbsp;
+      <p id="contadorInativos"></p>
+    </div>
+    <div class="inputContainer">
+      <p id="msgAlerta"></p>
+      <input type="text" id="nomeInput" placeholder="Nome" required>
+      <input type="email" id="emailInput" placeholder="Email" required>
+      
+ 
+      <select id="roleSelect">
+        <option value="MEMBER">Utilizador</option>
+        <option value="MANAGER">Gerente</option>
+        <option value="ADMIN">Admin</option>
+        <option value="VIEWER">Convidado</option>
+      </select>
+      
+      <button id="btnAdicionarUtilizador" class="btnAdicionar">Adicionar</button>
+    </div>
+    <div class="flex">
+      <input type="text" id="pesquisaInput" placeholder="🔍 Procurar utilizador">
+    </div>
+    <div class="flex botoes">
+      <button id="btnOrdenarUtilizadores">Ordenar A-Z</button>
+      <button id="btnFiltrarAtivos">Mostrar apenas ativos</button>
+      <button id="btnMostrarTodos">Mostrar todos</button>
+    </div>
+    
+    <div id="user-container" class="flex"></div>
+    <div id="modalDetalhes" class="modal hidden">
+        <div class="modal-content">
+          <h2>Detalhes do Utilizador</h2>
+          <p id="detalheNome"></p>
+          <p id="detalheEmail"></p>
+          <p id="detalheEstado"></p>
+          <button id="btnFecharModal">Fechar</button>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Container do Gestor de Tarefas -->
+    <div class="container">
+      <h1 class="margin-top">Gestor de Tarefas</h1>
+      <p id="contadorTarefas"></p>
+      <p id="alertaPendentes"></p>
+      <div class="inputContainerTask">
+        <p id="msgAlertaTarefa"></p>
+        <label for="newTask"></label>
+        <input type="text" name="newTask" id="newTask" placeholder="Digite a tarefa">
+        
+        <select id="tipoTarefa">
+          <option value="tarefa">Tarefa Normal</option>
+          <option value="bug">Bug</option>
+        </select>
+        
+        <select id="categoria">
+          <option value="Trabalho">Trabalho</option>
+          <option value="Pessoal">Pessoal</option>
+          <option value="Estudo">Estudo</option>
+        </select>
+        <button id="btnAdicionarTarefa">Adicionar</button>
+      </div>
+      <div class="flex">
+        <input type="text" id="pesquisa" placeholder="🔍 Pesquisar tarefa">
+      </div>
+      <div class="flex">
+        <button id="btnOrdenarTarefas">Ordenar A-Z</button>
+        <button id="btnLimpar">Limpar Concluídas</button>
+      </div>
+      <ol id="lista" class="cardTarefas"></ol>
+    </div>
+  </div>
+
+</body>
+</html>
